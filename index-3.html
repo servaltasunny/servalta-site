@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ServAlta — Smart Customer Service for Small Business</title>
+  <meta name="description" content="ServAlta builds and runs smart chatbots that answer instantly, capture leads, and book appointments 24/7 for local businesses.">
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; padding:0; background:#fff; color:#111; line-height:1.6; }
+    header, footer { background:#111; color:#fff; padding:1em; text-align:center; }
+    section { padding:2em; max-width:900px; margin:auto; }
+    h1,h2 { color:#111; }
+    .btn { background:#111; color:#fff; padding:0.6em 1em; border-radius:6px; text-decoration:none; }
+    .chat { border:1px solid #ccc; border-radius:10px; padding:1em; background:#fafafa; height:200px; overflow:auto; }
+    .bubble { margin:0.4em 0; padding:0.6em 1em; border-radius:12px; display:inline-block; max-width:80%; }
+    .bot { background:#fff; border:1px solid #ddd; }
+    .you { background:#111; color:#fff; float:right; }
+  </style>
+</head>
+<body>
+  <header><h1>ServAlta</h1><p>Smart Customer Service for Small Businesses</p></header>
+
+  <section>
+    <h2>Instant replies. Real leads. 24/7.</h2>
+    <p>ServAlta builds and runs your customer‑service chatbot so you stop missing calls and DMs. It captures leads, answers FAQs, and routes hot prospects to you automatically — so you can focus on running your business.</p>
+    <a class="btn" href="mailto:info@servalta.ca">Book a Free Audit</a>
+
+    <h3 style="margin-top:2em;">Live Demo (Simulated)</h3>
+    <div id="chat" class="chat">
+      <div class="bubble bot">Hi! I’m the ServAlta assistant. Ask me about pricing, hours, or integrations.</div>
+    </div>
+    <input id="input" placeholder="Type something..." style="width:70%;padding:0.5em;margin-top:0.5em;">
+    <button id="send" class="btn" style="padding:0.5em 1em;">Send</button>
+  </section>
+
+  <footer>© <span id="year"></span> ServAlta. All rights reserved.</footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const chat=document.getElementById("chat");const input=document.getElementById("input");const send=document.getElementById("send");
+    function add(text,cls){const d=document.createElement("div");d.className="bubble "+cls;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+    function botReply(q){q=q.toLowerCase();if(q.includes("price"))return"We offer Starter ($149/mo), Pro ($349/mo), and Business ($699/mo).";if(q.includes("hour"))return"We reply instantly 24/7.";return"Got it! We'll tag this as a lead and follow up.";}
+    function sendMsg(){const v=input.value.trim();if(!v)return;add(v,"you");input.value="";setTimeout(()=>add(botReply(v),"bot"),500);}
+    send.addEventListener("click",sendMsg);input.addEventListener("keydown",e=>{if(e.key==='Enter')sendMsg();});
+  </script>
+</body>
+</html>
